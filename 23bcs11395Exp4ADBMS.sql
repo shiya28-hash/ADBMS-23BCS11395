@@ -1,0 +1,36 @@
+DROP TABLE IF EXISTS FeePayments;
+
+CREATE TABLE FeePayments (
+    payment_id INT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    amount DECIMAL(10,2) CHECK (amount > 0),
+    payment_date DATE NOT NULL
+);
+
+START TRANSACTION;
+INSERT INTO FeePayments VALUES (1, 'Ashish', 5200.00, '2024-06-01');
+INSERT INTO FeePayments VALUES (2, 'Smaran', 4700.00, '2024-06-02');
+INSERT INTO FeePayments VALUES (3, 'Vaibhav', 5800.00, '2024-06-03');
+COMMIT;
+SELECT * FROM FeePayments;
+
+START TRANSACTION;
+INSERT INTO FeePayments VALUES (4, 'Kiran', 6300.00, '2024-06-04');
+INSERT INTO FeePayments VALUES (5, 'Ashish', 1300.00, '2024-06-05');
+ROLLBACK;
+SELECT * FROM FeePayments;
+
+START TRANSACTION;
+INSERT INTO FeePayments VALUES (6, 'Ravi', 5000.00, '2024-06-06');
+ROLLBACK;
+SELECT * FROM FeePayments;
+
+START TRANSACTION;
+INSERT INTO FeePayments VALUES (7, 'Rohit', 6400.00, '2024-06-08');
+INSERT INTO FeePayments VALUES (8, 'DuplicateRohit', 5300.00, '2024-06-09');
+ROLLBACK;
+
+START TRANSACTION;
+INSERT INTO FeePayments VALUES (9, 'Anita', 7200.00, '2024-06-10');
+COMMIT;
+SELECT * FROM FeePayments;
